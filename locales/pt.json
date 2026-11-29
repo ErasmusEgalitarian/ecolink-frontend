@@ -232,7 +232,8 @@
     "tooManyAttempts": "Muitas tentativas de cadastro. Aguarde alguns minutos e tente novamente.",
     "tooManyAttemptsWithTime": "Muitas tentativas de cadastro. Tente novamente em {{seconds}}s.",
     "verificationCodeSent": "Enviamos um código de verificação para seu e-mail.",
-    "pendingVerificationCodeSent": "Já existe uma conta pendente para este e-mail. Enviamos um novo código de verificação."
+    "pendingVerificationCodeSent": "Já existe uma conta pendente para este e-mail. Enviamos um novo código de verificação.",
+    "cpfExists": "Este CPF já está cadastrado"
   },
   "EmailVerification": {
     "title": "Verifique seu e-mail",

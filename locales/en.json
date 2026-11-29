@@ -232,7 +232,8 @@
     "tooManyAttempts": "Too many registration attempts. Please wait a few minutes and try again.",
     "tooManyAttemptsWithTime": "Too many registration attempts. Try again in {{seconds}}s.",
     "verificationCodeSent": "We sent a verification code to your email.",
-    "pendingVerificationCodeSent": "There is already a pending account for this email. We sent a new verification code."
+    "pendingVerificationCodeSent": "There is already a pending account for this email. We sent a new verification code.",
+    "cpfExists": "This CPF is already registered"
   },
   "EmailVerification": {
     "title": "Verify your email",

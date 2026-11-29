@@ -165,7 +165,9 @@ const RegistrationScreen = ({ navigation, onLogin }) => {
       }
 
       if (field === "cpf") {
-        return t("Register.cpfInvalid");
+        return normalizedMessage.includes("already registered")
+          ? t("Register.cpfExists")
+          : t("Register.cpfInvalid");
       }
 
       if (field === "address") {
@@ -381,7 +383,11 @@ const RegistrationScreen = ({ navigation, onLogin }) => {
           Alert.alert(t("Register.errorTitle"), t("Register.errorMessage"));
         }
       } else if (error.status === 409) {
-        setEmailError(t("Register.emailExists"));
+        if (data.code === "CPF_ALREADY_REGISTERED" || data.field === "cpf") {
+          setCpfError(t("Register.cpfExists"));
+        } else {
+          setEmailError(t("Register.emailExists"));
+        }
       } else {
         Alert.alert(t("Register.errorTitle"), t("Register.errorMessage"));
       }
