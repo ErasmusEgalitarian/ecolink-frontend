@@ -1,5 +1,9 @@
 import { StyleSheet } from "react-native";
 
+export const TITLE_LINES = 2;
+const TITLE_LINE_HEIGHT = 22;
+export const EXCERPT_LINE_HEIGHT = 20;
+
 export const styles = StyleSheet.create({
   card: {
     backgroundColor: "#FDFEFF",
@@ -17,7 +21,6 @@ export const styles = StyleSheet.create({
     backgroundColor: "#E2F3EC",
   },
   coverPlaceholder: {
-    flex: 1,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -26,6 +29,8 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   category: {
+    flexShrink: 1,
+    minHeight: 16,
     fontFamily: "Montserrat_600SemiBold",
     fontSize: 12,
     lineHeight: 16,
@@ -35,16 +40,20 @@ export const styles = StyleSheet.create({
   title: {
     fontFamily: "Montserrat_700Bold",
     fontSize: 16,
-    lineHeight: 22,
+    lineHeight: TITLE_LINE_HEIGHT,
+    // Altura fixa de 2 linhas: títulos curtos e longos ocupam o mesmo espaço
+    height: TITLE_LINE_HEIGHT * TITLE_LINES,
     color: "#1A7048",
   },
   excerpt: {
     fontFamily: "Montserrat_400Regular",
     fontSize: 14,
-    lineHeight: 20,
+    lineHeight: EXCERPT_LINE_HEIGHT,
+    overflow: "hidden",
     color: "#4E6879",
   },
   metaRow: {
+    minHeight: 20,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
