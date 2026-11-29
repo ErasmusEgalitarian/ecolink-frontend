@@ -15,8 +15,11 @@ import ConnectionErrorCard from "../components/ConnectionErrorCard";
 import { authColors } from "../theme/authTheme";
 import { styles } from "../styles/screens/RegistrationScreen.styles";
 import { persistAuthSession } from "../utils/authSession";
+import { formatCpf, formatPhone, stripDigits } from "../utils/brazilianInputMasks";
 
 const UNB_ALUNO_EMAIL_REGEX = /^[a-z0-9._%+-]+@aluno\.unb\.br$/;
+// Celular brasileiro: DDD (2 dígitos) + 9 + 8 dígitos
+const MOBILE_PHONE_REGEX = /^\d{2}9\d{8}$/;
 
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#._-]).+$/;
 const PASSWORD_REQUIREMENTS = [
@@ -104,10 +107,7 @@ const RegistrationScreen = ({ navigation, onLogin }) => {
     }
   };
 
-  const validatePhone = (phone) => {
-    const phoneRegex = /^[0-9]{10,11}$/;
-    return phoneRegex.test(phone.replace(/\D/g, ""));
-  };
+  const validatePhone = (phone) => MOBILE_PHONE_REGEX.test(stripDigits(phone));
 
   const validateCpf = (cpfValue) => {
     const digits = cpfValue.replace(/\D/g, "");
@@ -522,7 +522,7 @@ const RegistrationScreen = ({ navigation, onLogin }) => {
         label={t("Register.phoneLabel")}
         value={phoneNumber}
         onChangeText={(text) => {
-          setPhoneNumber(text);
+          setPhoneNumber(formatPhone(text));
           if (phoneError) setPhoneError("");
           if (formError) setFormError("");
         }}
@@ -540,7 +540,7 @@ const RegistrationScreen = ({ navigation, onLogin }) => {
         label={t("Register.cpfLabel")}
         value={cpf}
         onChangeText={(text) => {
-          setCpf(text);
+          setCpf(formatCpf(text));
           if (cpfError) setCpfError("");
           if (formError) setFormError("");
         }}
