@@ -16,6 +16,7 @@ import ConnectionErrorCard from "../components/ConnectionErrorCard";
 import { authColors } from "../theme/authTheme";
 import { styles } from "../styles/screens/LoginScreen.styles";
 import { persistAuthSession } from "../utils/authSession";
+import { formatRetryAfter } from "../utils/formatRetryAfter";
 
 const LoginScreen = ({ onLogin }) => {
   const navigation = useNavigation();
@@ -83,9 +84,9 @@ const LoginScreen = ({ onLogin }) => {
   };
 
   const getRateLimitMessage = (retryAfter) => {
-    const seconds = Number(retryAfter);
-    return Number.isFinite(seconds) && seconds > 0
-      ? t("Login.tooManyAttemptsWithTime", { seconds })
+    const time = formatRetryAfter(retryAfter, t);
+    return time
+      ? t("Login.tooManyAttemptsWithTime", { time })
       : t("Login.tooManyAttempts");
   };
 

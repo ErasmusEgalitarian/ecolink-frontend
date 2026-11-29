@@ -174,7 +174,7 @@
     "passwordIncorrect": "Incorrect email or password",
     "invalidCredentials": "Incorrect email or password",
     "tooManyAttempts": "Too many login attempts. Please wait a few minutes and try again.",
-    "tooManyAttemptsWithTime": "Too many login attempts. Try again in {{seconds}}s.",
+    "tooManyAttemptsWithTime": "Too many login attempts. For security, access is temporarily locked. Try again in {{time}}.",
     "emailUnverified": "Your account has not been verified yet. Enter the code sent to your email.",
     "successTitle": "Login successful!",
     "successMessage": "Welcome back!",
@@ -230,7 +230,7 @@
     "errorMessage": "Something went wrong. Please try again.",
     "connectionError": "Connection error. Please try again.",
     "tooManyAttempts": "Too many registration attempts. Please wait a few minutes and try again.",
-    "tooManyAttemptsWithTime": "Too many registration attempts. Try again in {{seconds}}s.",
+    "tooManyAttemptsWithTime": "Too many registration attempts. Try again in {{time}}.",
     "verificationCodeSent": "We sent a verification code to your email.",
     "pendingVerificationCodeSent": "There is already a pending account for this email. We sent a new verification code.",
     "cpfExists": "This CPF is already registered"
@@ -249,7 +249,7 @@
     "resendSuccess": "We sent a new code to your email.",
     "resendError": "Could not resend the code. Please try again.",
     "rateLimited": "Please wait before requesting another code.",
-    "rateLimitedWithTime": "Please wait {{seconds}}s before requesting another code.",
+    "rateLimitedWithTime": "Please wait {{time}} before requesting another code.",
     "alreadyVerified": "This email has already been verified.",
     "verifiedTitle": "Email verified!",
     "verifiedRegisterMessage": "Your account is active.",
@@ -571,5 +571,10 @@
       "cancel": "Cancel pickup",
       "openRoute": "Open route"
     }
+  },
+  "TimeFormat": {
+    "seconds": "{{count}} s",
+    "minutes": "{{count}} min",
+    "minutesAndSeconds": "{{minutes}} min and {{seconds}} s"
   }
 }

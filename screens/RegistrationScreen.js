@@ -16,6 +16,7 @@ import { authColors } from "../theme/authTheme";
 import { styles } from "../styles/screens/RegistrationScreen.styles";
 import { persistAuthSession } from "../utils/authSession";
 import { formatCpf, formatPhone, stripDigits } from "../utils/brazilianInputMasks";
+import { formatRetryAfter } from "../utils/formatRetryAfter";
 
 const UNB_ALUNO_EMAIL_REGEX = /^[a-z0-9._%+-]+@aluno\.unb\.br$/;
 // Celular brasileiro: DDD (2 dígitos) + 9 + 8 dígitos
@@ -208,9 +209,9 @@ const RegistrationScreen = ({ navigation, onLogin }) => {
   };
 
   const getRateLimitMessage = (retryAfter) => {
-    const seconds = Number(retryAfter);
-    return Number.isFinite(seconds) && seconds > 0
-      ? t("Register.tooManyAttemptsWithTime", { seconds })
+    const time = formatRetryAfter(retryAfter, t);
+    return time
+      ? t("Register.tooManyAttemptsWithTime", { time })
       : t("Register.tooManyAttempts");
   };
 
