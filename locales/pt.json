@@ -148,7 +148,9 @@
       "list": "+ Lista",
       "video": "+ Vídeo",
       "image": "+ Imagem"
-    }
+    },
+    "invalidVideoUrl": "O bloco de vídeo nº {{index}} tem uma URL do YouTube inválida. Use um link como https://www.youtube.com/watch?v=... ou https://youtu.be/...",
+    "invalidVideoUrlHint": "Link do YouTube inválido. Ex.: https://www.youtube.com/watch?v=..."
   },
   "Navigation": {
     "home": "Início",

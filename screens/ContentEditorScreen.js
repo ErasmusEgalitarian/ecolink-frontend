@@ -16,6 +16,7 @@ import ConnectionErrorCard from "../components/ConnectionErrorCard";
 import ContentImageUploader from "../components/content/ContentImageUploader";
 import { api, CONTENT_ROUTES, isApiConnectionError } from "../config/api";
 import { styles } from "../styles/screens/ContentEditorScreen.styles";
+import { isValidYoutubeUrl, normalizeVideoUrl } from "../utils/contentVideo";
 
 const STATUS_OPTIONS = ["draft", "review", "published"];
 const CATEGORY_FALLBACK = [
@@ -237,7 +238,7 @@ const ContentEditorScreen = ({ navigation, route }) => {
         if (block.type === "video" && block.video?.url?.trim()) {
           payload.video = {
             provider: block.video.provider || "youtube",
-            url: block.video.url.trim(),
+            url: normalizeVideoUrl(block.video.url),
           };
         }
 
@@ -285,6 +286,20 @@ const ContentEditorScreen = ({ navigation, route }) => {
       return;
     }
 
+    const invalidVideoIndex = blocks.findIndex(
+      (block) =>
+        block.type === "video" &&
+        block.video?.url?.trim() &&
+        !isValidYoutubeUrl(block.video.url),
+    );
+
+    if (invalidVideoIndex !== -1) {
+      setErrorMessage(
+        t("Content.invalidVideoUrl", { index: invalidVideoIndex + 1 }),
+      );
+      return;
+    }
+
     setSaving(true);
 
     try {
@@ -312,7 +327,15 @@ const ContentEditorScreen = ({ navigation, route }) => {
       navigation.goBack();
     } catch (error) {
       console.error("[ContentEditorScreen] Error saving article:", error);
-      setErrorMessage(error?.message || t("Content.saveError"));
+      const fieldErrors = error?.data?.errors;
+      if (Array.isArray(fieldErrors) && fieldErrors.length > 0) {
+        const details = fieldErrors
+          .map((item) => [item.field, item.message].filter(Boolean).join(": "))
+          .join("; ");
+        setErrorMessage(`${t("Content.saveError")} ${details}`);
+      } else {
+        setErrorMessage(error?.message || t("Content.saveError"));
+      }
     } finally {
       setSaving(false);
     }
@@ -407,8 +430,25 @@ const ContentEditorScreen = ({ navigation, route }) => {
                 video: { provider: "youtube", url: value },
               })
             }
+            onBlur={() => {
+              const normalized = normalizeVideoUrl(block.video?.url);
+              updateBlock(index, {
+                videoTouched: true,
+                ...(normalized && normalized !== block.video?.url
+                  ? { video: { provider: "youtube", url: normalized } }
+                  : {}),
+              });
+            }}
+            placeholder="https://www.youtube.com/watch?v=..."
             autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="url"
           />
+          {block.videoTouched &&
+          block.video?.url?.trim() &&
+          !isValidYoutubeUrl(block.video.url) ? (
+            <Text style={styles.errorText}>{t("Content.invalidVideoUrlHint")}</Text>
+          ) : null}
         </>
       ) : null}
 
