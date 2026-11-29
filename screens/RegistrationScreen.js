@@ -16,6 +16,8 @@ import { authColors } from "../theme/authTheme";
 import { styles } from "../styles/screens/RegistrationScreen.styles";
 import { persistAuthSession } from "../utils/authSession";
 
+const UNB_ALUNO_EMAIL_REGEX = /^[a-z0-9._%+-]+@aluno\.unb\.br$/;
+
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#._-]).+$/;
 const PASSWORD_REQUIREMENTS = [
   {
@@ -86,6 +88,9 @@ const RegistrationScreen = ({ navigation, onLogin }) => {
     return emailRegex.test(email.trim());
   };
 
+  const isUnbAlunoEmail = (email) =>
+    UNB_ALUNO_EMAIL_REGEX.test(email.trim().toLowerCase());
+
   const getMissingPasswordRequirements = (value) =>
     PASSWORD_REQUIREMENTS.filter((requirement) => !requirement.isMet(value));
 
@@ -94,6 +99,8 @@ const RegistrationScreen = ({ navigation, onLogin }) => {
 
     if (email.trim() && !validateEmail(email)) {
       setEmailError(t("Register.emailInvalid"));
+    } else if (email.trim() && !isUnbAlunoEmail(email)) {
+      setEmailError(t("Register.emailDomain"));
     }
   };
 
@@ -232,6 +239,9 @@ const RegistrationScreen = ({ navigation, onLogin }) => {
       isValid = false;
     } else if (!validateEmail(email)) {
       setEmailError(t("Register.emailInvalid"));
+      isValid = false;
+    } else if (!isUnbAlunoEmail(email)) {
+      setEmailError(t("Register.emailDomain"));
       isValid = false;
     }
 

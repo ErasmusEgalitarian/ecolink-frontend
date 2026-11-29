@@ -187,7 +187,7 @@
     "usernameLabel": "Nome",
     "usernamePlaceholder": "insira seu nome completo",
     "emailLabel": "E-mail",
-    "emailPlaceholder": "insira seu e-mail",
+    "emailPlaceholder": "seu.nome@aluno.unb.br",
     "passwordLabel": "Senha",
     "passwordPlaceholder": "insira sua senha",
     "phoneLabel": "Telefone",

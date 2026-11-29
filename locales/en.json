@@ -187,7 +187,7 @@
     "usernameLabel": "Name",
     "usernamePlaceholder": "enter your full name",
     "emailLabel": "E-mail",
-    "emailPlaceholder": "enter your email",
+    "emailPlaceholder": "your.name@aluno.unb.br",
     "passwordLabel": "Password",
     "passwordPlaceholder": "enter your password",
     "phoneLabel": "Phone",
