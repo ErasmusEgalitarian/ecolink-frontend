@@ -24,6 +24,57 @@ export const styles = StyleSheet.create({
     gap: 12,
     marginTop: 8,
   },
+  quantityHint: {
+    fontSize: 14,
+    color: "#4E6879",
+    marginBottom: 12,
+  },
+  materialsList: {
+    gap: 12,
+    marginTop: 8,
+  },
+  materialRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  quantityField: {
+    alignItems: "flex-end",
+    flexShrink: 1,
+  },
+  quantityInputWrapper: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#B5E8D0",
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    minWidth: 120,
+  },
+  quantityInputWrapperError: {
+    borderColor: "#E63946",
+  },
+  quantityInput: {
+    flex: 1,
+    fontSize: 16,
+    paddingVertical: 10,
+    color: "#141B1F",
+    textAlign: "right",
+  },
+  quantityUnit: {
+    marginLeft: 6,
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#1A7048",
+  },
+  quantityError: {
+    marginTop: 4,
+    fontSize: 12,
+    color: "#E63946",
+    textAlign: "right",
+  },
   materialChip: {
     backgroundColor: "#E8F8F0",
     borderRadius: 20,

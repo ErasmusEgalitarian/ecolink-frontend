@@ -51,7 +51,15 @@
     "historyTitle": "Histórico de doações",
     "exportHistory": "Exportar histórico",
     "emptyTitle": "Nenhuma doação neste semestre",
-    "emptyMessage": "Suas doações deste semestre aparecerão aqui assim que você realizar a primeira."
+    "emptyMessage": "Suas doações deste semestre aparecerão aqui assim que você realizar a primeira.",
+    "exportEmpty": "Ainda não há doações neste semestre para exportar.",
+    "exportError": "Não foi possível exportar o histórico. Tente novamente.",
+    "exportColumns": {
+      "date": "Data",
+      "material": "Material",
+      "quantity": "Quantidade (g)",
+      "location": "Local"
+    }
   },
   "DonationHistory": {
     "title": "Histórico de doações",
@@ -140,7 +148,9 @@
       "list": "+ Lista",
       "video": "+ Vídeo",
       "image": "+ Imagem"
-    }
+    },
+    "invalidVideoUrl": "O bloco de vídeo nº {{index}} tem uma URL do YouTube inválida. Use um link como https://www.youtube.com/watch?v=... ou https://youtu.be/...",
+    "invalidVideoUrlHint": "Link do YouTube inválido. Ex.: https://www.youtube.com/watch?v=..."
   },
   "Navigation": {
     "home": "Início",
@@ -174,7 +184,7 @@
     "passwordIncorrect": "E-mail ou senha incorretos",
     "invalidCredentials": "E-mail ou senha incorretos",
     "tooManyAttempts": "Muitas tentativas de login. Aguarde alguns minutos e tente novamente.",
-    "tooManyAttemptsWithTime": "Muitas tentativas de login. Tente novamente em {{seconds}}s.",
+    "tooManyAttemptsWithTime": "Muitas tentativas de login. Por segurança, o acesso foi bloqueado temporariamente. Tente novamente em {{time}}.",
     "emailUnverified": "Sua conta ainda não foi verificada. Informe o código enviado para seu e-mail.",
     "successTitle": "Login realizado!",
     "successMessage": "Bem-vindo de volta!",
@@ -187,11 +197,11 @@
     "usernameLabel": "Nome",
     "usernamePlaceholder": "insira seu nome completo",
     "emailLabel": "E-mail",
-    "emailPlaceholder": "insira seu e-mail",
+    "emailPlaceholder": "seu.nome@aluno.unb.br",
     "passwordLabel": "Senha",
     "passwordPlaceholder": "insira sua senha",
-    "phoneLabel": "Telefone",
-    "phonePlaceholder": "insira seu telefone",
+    "phoneLabel": "Celular",
+    "phonePlaceholder": "(61) 99999-9999",
     "cpfLabel": "CPF",
     "cpfPlaceholder": "insira seu CPF",
     "addressLabel": "Endereço",
@@ -218,7 +228,7 @@
     "passwordRequirementNumber": "Um número",
     "passwordRequirementSpecial": "Um caractere especial (@$!%*?&#._-)",
     "phoneRequired": "Por favor, insira seu telefone",
-    "phoneInvalid": "Telefone inválido (use 10 ou 11 dígitos)",
+    "phoneInvalid": "Celular inválido (informe DDD + 9 dígitos, ex.: (61) 99999-9999)",
     "cpfRequired": "Por favor, insira seu CPF",
     "cpfInvalid": "CPF inválido (use 11 dígitos válidos)",
     "addressRequired": "Por favor, insira seu endereço",
@@ -230,9 +240,10 @@
     "errorMessage": "Algo deu errado. Tente novamente.",
     "connectionError": "Erro de conexão. Tente novamente.",
     "tooManyAttempts": "Muitas tentativas de cadastro. Aguarde alguns minutos e tente novamente.",
-    "tooManyAttemptsWithTime": "Muitas tentativas de cadastro. Tente novamente em {{seconds}}s.",
+    "tooManyAttemptsWithTime": "Muitas tentativas de cadastro. Tente novamente em {{time}}.",
     "verificationCodeSent": "Enviamos um código de verificação para seu e-mail.",
-    "pendingVerificationCodeSent": "Já existe uma conta pendente para este e-mail. Enviamos um novo código de verificação."
+    "pendingVerificationCodeSent": "Já existe uma conta pendente para este e-mail. Enviamos um novo código de verificação.",
+    "cpfExists": "Este CPF já está cadastrado"
   },
   "EmailVerification": {
     "title": "Verifique seu e-mail",
@@ -248,7 +259,7 @@
     "resendSuccess": "Enviamos um novo código para seu e-mail.",
     "resendError": "Não foi possível reenviar o código. Tente novamente.",
     "rateLimited": "Aguarde antes de solicitar outro código.",
-    "rateLimitedWithTime": "Aguarde {{seconds}}s antes de solicitar outro código.",
+    "rateLimitedWithTime": "Aguarde {{time}} antes de solicitar outro código.",
     "alreadyVerified": "Este e-mail já foi verificado.",
     "verifiedTitle": "E-mail verificado!",
     "verifiedRegisterMessage": "Sua conta está ativa.",
@@ -289,9 +300,9 @@
     "cancelModalSubtitle": "cancelar a doação?"
   },
   "PickupFinal": {
-    "instructionPart1": "Confirme os",
-    "instructionBold": "materiais selecionados",
-    "instructionPart2": "e finalize sua doação.",
+    "instructionPart1": "Informe a",
+    "instructionBold": "quantidade (em gramas)",
+    "instructionPart2": "de cada material e finalize sua doação.",
     "submitting": "Registrando doação...",
     "finishButton": "Finalizar doação",
     "successTitle": "Doação concluída!",
@@ -308,7 +319,10 @@
     "errorTitle": "Erro",
     "description": "Descrição",
     "buttonTXT": "Doar",
-    "created": "Doação criada com sucesso!"
+    "created": "Doação criada com sucesso!",
+    "quantityHint": "Pese o material antes de depositar. Máximo de {{max}} kg por material.",
+    "quantityLabel": "Quantidade de {{material}} em gramas",
+    "quantityInvalid": "Informe um valor entre 1 e {{max}} g"
   },
   "Overview": {
     "title": "Doações",
@@ -574,5 +588,10 @@
       "cancel": "Cancelar coleta",
       "openRoute": "Abrir rota"
     }
+  },
+  "TimeFormat": {
+    "seconds": "{{count}} s",
+    "minutes": "{{count}} min",
+    "minutesAndSeconds": "{{minutes}} min e {{seconds}} s"
   }
 }

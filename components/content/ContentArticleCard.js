@@ -2,7 +2,13 @@ import React from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { styles } from "../../styles/components/ContentArticleCard.styles";
+import {
+  EXCERPT_LINE_HEIGHT,
+  styles,
+  TITLE_LINES,
+} from "../../styles/components/ContentArticleCard.styles";
+
+const getExcerptLines = (featured) => (featured ? 2 : 3);
 
 const ContentArticleCard = ({
   article,
@@ -28,23 +34,28 @@ const ContentArticleCard = ({
 
       <View style={styles.body}>
         <View style={styles.metaRow}>
-          {categoryLabel ? (
-            <Text style={styles.category}>{categoryLabel}</Text>
-          ) : null}
+          <Text style={styles.category} numberOfLines={1}>
+            {categoryLabel || ""}
+          </Text>
           {statusLabel ? (
             <View style={styles.statusBadge}>
               <Text style={styles.statusBadgeText}>{statusLabel}</Text>
             </View>
           ) : null}
         </View>
-        <Text style={styles.title} numberOfLines={2}>
+        <Text style={styles.title} numberOfLines={TITLE_LINES}>
           {article.title}
         </Text>
-        {article.excerpt ? (
-          <Text style={styles.excerpt} numberOfLines={featured ? 2 : 3}>
-            {article.excerpt}
-          </Text>
-        ) : null}
+        {/* Sempre reserva o espaço do resumo para todos os cards terem a mesma altura */}
+        <Text
+          style={[
+            styles.excerpt,
+            { height: EXCERPT_LINE_HEIGHT * getExcerptLines(featured) },
+          ]}
+          numberOfLines={getExcerptLines(featured)}
+        >
+          {article.excerpt || ""}
+        </Text>
       </View>
     </TouchableOpacity>
   );

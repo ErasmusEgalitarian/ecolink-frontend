@@ -51,7 +51,15 @@
     "historyTitle": "Donation history",
     "exportHistory": "Export history",
     "emptyTitle": "No donations this semester",
-    "emptyMessage": "Your donations for this semester will appear here after you make your first one."
+    "emptyMessage": "Your donations for this semester will appear here after you make your first one.",
+    "exportEmpty": "There are no donations this semester to export yet.",
+    "exportError": "Could not export the history. Please try again.",
+    "exportColumns": {
+      "date": "Date",
+      "material": "Material",
+      "quantity": "Amount (g)",
+      "location": "Location"
+    }
   },
   "DonationHistory": {
     "title": "Donation history",
@@ -140,7 +148,9 @@
       "list": "+ List",
       "video": "+ Video",
       "image": "+ Image"
-    }
+    },
+    "invalidVideoUrl": "Video block #{{index}} has an invalid YouTube URL. Use a link like https://www.youtube.com/watch?v=... or https://youtu.be/...",
+    "invalidVideoUrlHint": "Invalid YouTube link. E.g. https://www.youtube.com/watch?v=..."
   },
   "Navigation": {
     "home": "Home",
@@ -174,7 +184,7 @@
     "passwordIncorrect": "Incorrect email or password",
     "invalidCredentials": "Incorrect email or password",
     "tooManyAttempts": "Too many login attempts. Please wait a few minutes and try again.",
-    "tooManyAttemptsWithTime": "Too many login attempts. Try again in {{seconds}}s.",
+    "tooManyAttemptsWithTime": "Too many login attempts. For security, access is temporarily locked. Try again in {{time}}.",
     "emailUnverified": "Your account has not been verified yet. Enter the code sent to your email.",
     "successTitle": "Login successful!",
     "successMessage": "Welcome back!",
@@ -187,11 +197,11 @@
     "usernameLabel": "Name",
     "usernamePlaceholder": "enter your full name",
     "emailLabel": "E-mail",
-    "emailPlaceholder": "enter your email",
+    "emailPlaceholder": "your.name@aluno.unb.br",
     "passwordLabel": "Password",
     "passwordPlaceholder": "enter your password",
-    "phoneLabel": "Phone",
-    "phonePlaceholder": "enter your phone number",
+    "phoneLabel": "Mobile phone",
+    "phonePlaceholder": "(61) 99999-9999",
     "cpfLabel": "CPF",
     "cpfPlaceholder": "enter your CPF",
     "addressLabel": "Address",
@@ -218,7 +228,7 @@
     "passwordRequirementNumber": "One number",
     "passwordRequirementSpecial": "One special character (@$!%*?&#._-)",
     "phoneRequired": "Please enter your phone number",
-    "phoneInvalid": "Invalid phone number (use 10 or 11 digits)",
+    "phoneInvalid": "Invalid mobile number (area code + 9 digits, e.g. (61) 99999-9999)",
     "cpfRequired": "Please enter your CPF",
     "cpfInvalid": "Invalid CPF (use 11 valid digits)",
     "addressRequired": "Please enter your address",
@@ -230,9 +240,10 @@
     "errorMessage": "Something went wrong. Please try again.",
     "connectionError": "Connection error. Please try again.",
     "tooManyAttempts": "Too many registration attempts. Please wait a few minutes and try again.",
-    "tooManyAttemptsWithTime": "Too many registration attempts. Try again in {{seconds}}s.",
+    "tooManyAttemptsWithTime": "Too many registration attempts. Try again in {{time}}.",
     "verificationCodeSent": "We sent a verification code to your email.",
-    "pendingVerificationCodeSent": "There is already a pending account for this email. We sent a new verification code."
+    "pendingVerificationCodeSent": "There is already a pending account for this email. We sent a new verification code.",
+    "cpfExists": "This CPF is already registered"
   },
   "EmailVerification": {
     "title": "Verify your email",
@@ -248,7 +259,7 @@
     "resendSuccess": "We sent a new code to your email.",
     "resendError": "Could not resend the code. Please try again.",
     "rateLimited": "Please wait before requesting another code.",
-    "rateLimitedWithTime": "Please wait {{seconds}}s before requesting another code.",
+    "rateLimitedWithTime": "Please wait {{time}} before requesting another code.",
     "alreadyVerified": "This email has already been verified.",
     "verifiedTitle": "Email verified!",
     "verifiedRegisterMessage": "Your account is active.",
@@ -285,9 +296,9 @@
     "errorMessage": "Please fill in all the details"
   },
   "PickupFinal": {
-    "instructionPart1": "Confirm the",
-    "instructionBold": "selected materials",
-    "instructionPart2": "and finish your donation.",
+    "instructionPart1": "Enter the",
+    "instructionBold": "amount (in grams)",
+    "instructionPart2": "of each material and finish your donation.",
     "submitting": "Registering donation...",
     "finishButton": "Finish donation",
     "successTitle": "Donation completed!",
@@ -304,7 +315,10 @@
     "errorTitle": "Error",
     "description": "Description",
     "buttonTXT": "Donate",
-    "created": "Donation successfully created!"
+    "created": "Donation successfully created!",
+    "quantityHint": "Weigh the material before dropping it off. Up to {{max}} kg per material.",
+    "quantityLabel": "Amount of {{material}} in grams",
+    "quantityInvalid": "Enter a value between 1 and {{max}} g"
   },
   "Overview": {
     "title": "Donations",
@@ -570,5 +584,10 @@
       "cancel": "Cancel pickup",
       "openRoute": "Open route"
     }
+  },
+  "TimeFormat": {
+    "seconds": "{{count}} s",
+    "minutes": "{{count}} min",
+    "minutesAndSeconds": "{{minutes}} min and {{seconds}} s"
   }
 }

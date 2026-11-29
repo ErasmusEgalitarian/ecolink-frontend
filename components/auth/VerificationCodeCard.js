@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { api, AUTH_ROUTES, isApiConnectionError } from "../../config/api";
 import { authColors } from "../../theme/authTheme";
 import { styles } from "../../styles/components/VerificationCodeCard.styles";
+import { formatRetryAfter } from "../../utils/formatRetryAfter";
 
 const CODE_LENGTH = 6;
 const RESEND_COOLDOWN_SECONDS = 60;
@@ -107,9 +108,9 @@ const VerificationCodeCard = ({
   };
 
   const getRateLimitMessage = (retryAfter) => {
-    const seconds = Number(retryAfter);
-    return Number.isFinite(seconds) && seconds > 0
-      ? t("EmailVerification.rateLimitedWithTime", { seconds })
+    const time = formatRetryAfter(retryAfter, t);
+    return time
+      ? t("EmailVerification.rateLimitedWithTime", { time })
       : t("EmailVerification.rateLimited");
   };
 

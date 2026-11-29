@@ -1,3 +1,24 @@
+/**
+ * Normaliza a URL digitada no editor: remove espaços e adiciona "https://"
+ * quando o usuário digita sem protocolo (ex.: "youtube.com/watch?v=...").
+ */
+export const normalizeVideoUrl = (url = "") => {
+  const trimmed = String(url || "").trim();
+
+  if (!trimmed) {
+    return "";
+  }
+
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+
+  return `https://${trimmed.replace(/^\/+/, "")}`;
+};
+
+export const isValidYoutubeUrl = (url = "") =>
+  Boolean(getYoutubeEmbedUrl(normalizeVideoUrl(url)));
+
 export const getYoutubeEmbedUrl = (url = "") => {
   if (!url) {
     return "";
