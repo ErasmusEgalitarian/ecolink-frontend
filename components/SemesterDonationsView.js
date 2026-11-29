@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   ActivityIndicator,
   ScrollView,
@@ -10,9 +10,11 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTranslation, Trans } from "react-i18next";
 
 import ConnectionErrorCard from "./ConnectionErrorCard";
+import ErrorModal from "./ErrorModal";
 import RecentDonationCard from "./RecentDonationCard";
 import SemesterProgressBar from "./SemesterProgressBar";
 import { styles } from "../styles/components/SemesterDonationsView.styles";
+import { exportDonationHistory } from "../utils/donationExport";
 
 const SemesterDonationsView = ({
   title,
@@ -24,9 +26,27 @@ const SemesterDonationsView = ({
   connectionError = false,
   onBack,
   onRetry,
-  onExportHistory,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const [exportError, setExportError] = useState("");
+
+  const handleExportHistory = async () => {
+    if (loading) {
+      return;
+    }
+
+    if (donations.length === 0) {
+      setExportError(t("MyDonations.exportEmpty"));
+      return;
+    }
+
+    try {
+      await exportDonationHistory(donations, t, i18n.language?.slice(0, 2));
+    } catch (error) {
+      console.error("[SemesterDonationsView] Error exporting history:", error);
+      setExportError(t("MyDonations.exportError"));
+    }
+  };
 
   const renderHistory = () => {
     if (loading) {
@@ -101,7 +121,8 @@ const SemesterDonationsView = ({
       <View style={styles.historyHeader}>
         <Text style={styles.historyTitle}>{t("MyDonations.historyTitle")}</Text>
         <TouchableOpacity
-          onPress={onExportHistory}
+          onPress={handleExportHistory}
+          accessibilityRole="button"
           activeOpacity={0.7}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
@@ -110,6 +131,13 @@ const SemesterDonationsView = ({
       </View>
 
       {renderHistory()}
+
+      <ErrorModal
+        visible={Boolean(exportError)}
+        title={t("MyDonations.exportHistory")}
+        message={exportError}
+        onConfirm={() => setExportError("")}
+      />
     </ScrollView>
   );
 };

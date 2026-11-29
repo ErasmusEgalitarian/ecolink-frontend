@@ -51,7 +51,15 @@
     "historyTitle": "Histórico de doações",
     "exportHistory": "Exportar histórico",
     "emptyTitle": "Nenhuma doação neste semestre",
-    "emptyMessage": "Suas doações deste semestre aparecerão aqui assim que você realizar a primeira."
+    "emptyMessage": "Suas doações deste semestre aparecerão aqui assim que você realizar a primeira.",
+    "exportEmpty": "Ainda não há doações neste semestre para exportar.",
+    "exportError": "Não foi possível exportar o histórico. Tente novamente.",
+    "exportColumns": {
+      "date": "Data",
+      "material": "Material",
+      "quantity": "Quantidade (g)",
+      "location": "Local"
+    }
   },
   "DonationHistory": {
     "title": "Histórico de doações",

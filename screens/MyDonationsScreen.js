@@ -26,10 +26,6 @@ const MyDonationsScreen = ({ navigation, route }) => {
 
   const handleBack = () => goBackInDonationsStack(navigation);
 
-  const handleExportHistory = () => {
-    // Reservado para exportação futura do histórico do semestre.
-  };
-
   return (
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <SemesterDonationsView
@@ -41,7 +37,6 @@ const MyDonationsScreen = ({ navigation, route }) => {
         connectionError={connectionError}
         onBack={handleBack}
         onRetry={fetchData}
-        onExportHistory={handleExportHistory}
       />
     </SafeAreaView>
   );
