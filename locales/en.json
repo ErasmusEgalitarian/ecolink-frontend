@@ -286,9 +286,9 @@
     "errorMessage": "Please fill in all the details"
   },
   "PickupFinal": {
-    "instructionPart1": "Confirm the",
-    "instructionBold": "selected materials",
-    "instructionPart2": "and finish your donation.",
+    "instructionPart1": "Enter the",
+    "instructionBold": "amount (in grams)",
+    "instructionPart2": "of each material and finish your donation.",
     "submitting": "Registering donation...",
     "finishButton": "Finish donation",
     "successTitle": "Donation completed!",
@@ -305,7 +305,10 @@
     "errorTitle": "Error",
     "description": "Description",
     "buttonTXT": "Donate",
-    "created": "Donation successfully created!"
+    "created": "Donation successfully created!",
+    "quantityHint": "Weigh the material before dropping it off. Up to {{max}} kg per material.",
+    "quantityLabel": "Amount of {{material}} in grams",
+    "quantityInvalid": "Enter a value between 1 and {{max}} g"
   },
   "Overview": {
     "title": "Donations",

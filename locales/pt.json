@@ -290,9 +290,9 @@
     "cancelModalSubtitle": "cancelar a doação?"
   },
   "PickupFinal": {
-    "instructionPart1": "Confirme os",
-    "instructionBold": "materiais selecionados",
-    "instructionPart2": "e finalize sua doação.",
+    "instructionPart1": "Informe a",
+    "instructionBold": "quantidade (em gramas)",
+    "instructionPart2": "de cada material e finalize sua doação.",
     "submitting": "Registrando doação...",
     "finishButton": "Finalizar doação",
     "successTitle": "Doação concluída!",
@@ -309,7 +309,10 @@
     "errorTitle": "Erro",
     "description": "Descrição",
     "buttonTXT": "Doar",
-    "created": "Doação criada com sucesso!"
+    "created": "Doação criada com sucesso!",
+    "quantityHint": "Pese o material antes de depositar. Máximo de {{max}} kg por material.",
+    "quantityLabel": "Quantidade de {{material}} em gramas",
+    "quantityInvalid": "Informe um valor entre 1 e {{max}} g"
   },
   "Overview": {
     "title": "Doações",

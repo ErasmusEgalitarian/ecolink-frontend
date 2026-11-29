@@ -1,5 +1,11 @@
 import React, { useMemo, useState } from "react";
-import { ActivityIndicator, ScrollView, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { useTranslation } from "react-i18next";
 import HeaderWithBack from "../components/HeaderWithBack";
 import InstructionText from "../components/InstructionText";
@@ -14,7 +20,17 @@ import { DONATIONS_STACK_ROOT } from "../utils/donationsNavigation";
 import { getDonationMaterialLabelKey } from "../utils/donationDisplay";
 import { styles } from "../styles/screens/PickUpScreenFinalStep.styles";
 
-const randomDonationWeightGrams = () => Math.floor(Math.random() * 10) + 1;
+// Limite de interface (20 kg por material) para evitar erros de digitação;
+// a API aceita qualquer inteiro positivo em gramas.
+const MAX_DONATION_GRAMS = 20000;
+
+const parseGrams = (value) => {
+  const digits = String(value ?? "").replace(/\D/g, "");
+  return digits ? parseInt(digits, 10) : NaN;
+};
+
+const isValidGrams = (grams) =>
+  Number.isInteger(grams) && grams > 0 && grams <= MAX_DONATION_GRAMS;
 
 const PickUpScreenFinalStep = ({ route, navigation }) => {
   const { t } = useTranslation();
@@ -30,6 +46,8 @@ const PickUpScreenFinalStep = ({ route, navigation }) => {
     message: "",
   });
   const [errorMessage, setErrorMessage] = useState({ title: "", message: "" });
+  const [quantities, setQuantities] = useState({});
+  const [showQuantityErrors, setShowQuantityErrors] = useState(false);
   const { getCredentials } = useAuth();
 
   const selectedMaterials = useMemo(
@@ -40,6 +58,17 @@ const PickUpScreenFinalStep = ({ route, navigation }) => {
       })),
     [items, t],
   );
+
+  const allQuantitiesValid = items.every((itemId) =>
+    isValidGrams(parseGrams(quantities[itemId])),
+  );
+
+  const handleQuantityChange = (itemId, value) => {
+    setQuantities((current) => ({
+      ...current,
+      [itemId]: String(value ?? "").replace(/\D/g, "").slice(0, 5),
+    }));
+  };
 
   const returnToDonationsHome = () => {
     const state = navigation.getState();
@@ -62,6 +91,11 @@ const PickUpScreenFinalStep = ({ route, navigation }) => {
 
   const createWasteEntry = async () => {
     if (isSubmitting) {
+      return;
+    }
+
+    if (!allQuantitiesValid) {
+      setShowQuantityErrors(true);
       return;
     }
 
@@ -88,7 +122,7 @@ const PickUpScreenFinalStep = ({ route, navigation }) => {
           userId,
           ecopointId: ecoPontoId,
           materialType: itemId,
-          qtdMaterial: randomDonationWeightGrams(),
+          qtdMaterial: parseGrams(quantities[itemId]),
         };
 
         try {
@@ -172,12 +206,54 @@ const PickUpScreenFinalStep = ({ route, navigation }) => {
           </Text>
         ) : null}
 
-        <View style={styles.materialsSummary}>
-          {selectedMaterials.map((material) => (
-            <View key={material.id} style={styles.materialChip}>
-              <Text style={styles.materialChipText}>{material.label}</Text>
-            </View>
-          ))}
+        <Text style={styles.quantityHint}>
+          {t("PickupFinal.quantityHint", { max: MAX_DONATION_GRAMS / 1000 })}
+        </Text>
+
+        <View style={styles.materialsList}>
+          {selectedMaterials.map((material) => {
+            const grams = parseGrams(quantities[material.id]);
+            const hasError = showQuantityErrors && !isValidGrams(grams);
+
+            return (
+              <View key={material.id} style={styles.materialRow}>
+                <View style={styles.materialChip}>
+                  <Text style={styles.materialChipText}>{material.label}</Text>
+                </View>
+                <View style={styles.quantityField}>
+                  <View
+                    style={[
+                      styles.quantityInputWrapper,
+                      hasError && styles.quantityInputWrapperError,
+                    ]}
+                  >
+                    <TextInput
+                      style={styles.quantityInput}
+                      value={quantities[material.id] ?? ""}
+                      onChangeText={(value) =>
+                        handleQuantityChange(material.id, value)
+                      }
+                      keyboardType="number-pad"
+                      placeholder="0"
+                      placeholderTextColor="#9FB4C1"
+                      editable={!isSubmitting}
+                      accessibilityLabel={t("PickupFinal.quantityLabel", {
+                        material: material.label,
+                      })}
+                    />
+                    <Text style={styles.quantityUnit}>g</Text>
+                  </View>
+                  {hasError ? (
+                    <Text style={styles.quantityError}>
+                      {t("PickupFinal.quantityInvalid", {
+                        max: MAX_DONATION_GRAMS,
+                      })}
+                    </Text>
+                  ) : null}
+                </View>
+              </View>
+            );
+          })}
         </View>
 
         {isSubmitting ? (
